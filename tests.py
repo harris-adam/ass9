@@ -1,7 +1,7 @@
 # tests.py
 # Tests for your WeightedGraph.dijkstra(), edge_exists(), and path reconstruction.
 # Do not modify the provided tests; add your own in the indicated section.
-# Modified by: 
+# Modified by: Harris Adam
 
 import unittest
 from weighted_graph import WeightedGraph
@@ -134,12 +134,24 @@ class TestDijkstraCityGraph2(unittest.TestCase):
             last = current
 
 
-# YOUR CODE HERE
-# ADD YOUR OWN TEST CASE
-# Prove that dijkstra() works correctly in your own test case,
-# using the methods of WeightedGraph.
-# You should make up your own graph and test it. Do not reuse cityGraph1/2.
-# Look at the prior two tests as examples.
+class TestDijkstraCustomGraph(unittest.TestCase):
+    def test_custom_graph(self):
+        g = WeightedGraph()
+        g.add_edge("A", "B", 4)
+        g.add_edge("A", "C", 1)
+        g.add_edge("C", "B", 2)
+        g.add_edge("B", "D", 5)
+        g.add_edge("C", "D", 8)
+
+        parents, distances = g.dijkstra("A")
+
+        self.assertEqual(distances["A"], 0)
+        self.assertEqual(distances["C"], 1)
+        self.assertEqual(distances["B"], 3)
+        self.assertEqual(distances["D"], 8)
+
+        path = g.path_map_to_path(parents, "D")
+        self.assertEqual(path, ["A", "C", "B", "D"])
 
 
 if __name__ == "__main__":
