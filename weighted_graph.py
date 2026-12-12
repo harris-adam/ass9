@@ -5,6 +5,8 @@
 from queue import PriorityQueue
 from dataclasses import dataclass
 
+
+
 @dataclass(order=True, frozen=True)
 class WeightedEdge:
     weight: float | int
